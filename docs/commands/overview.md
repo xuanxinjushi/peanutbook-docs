@@ -19,6 +19,7 @@ After `pip install -e .` (or `pip install peanutbook`), every tool is available 
 | `bubble-slides` | `slides.py` | Marp presentation slides → PDF/HTML/PPTX/MP4 — see [Slides & Video](../slides-and-video.md) |
 | `bubble-slides-pipeline` | `slides_pipeline.py` | End-to-end notes → TTS audio → Marp images → YouTube MP4 — see [Slides & Video](../slides-and-video.md) |
 | `bubble-slides-video` | `slides_video.py` | Synthesize YouTube lecture video (MP4 + chapters + subtitles) |
+| `bubble-mount-all-ppt` | `mount_all_ppt.py` | Mount all chapter PPT slide decks onto the Peanutbook shelf (:1979) |
 
 ## Build pipeline helpers
 
@@ -68,6 +69,7 @@ After `pip install -e .` (or `pip install peanutbook`), every tool is available 
 | `bubble-fix-table-width` | Table width fixes |
 | `bubble-gen-cover-bg` | Generate cover background (matplotlib) |
 | `bubble-p2p` | "Picture to picture" — paste a shrunk, bordered image into a corner of another image (syncs companion `_thumb.jpg`) |
+| `bubble-img-file-rsync` | Sync chapter images (`chapter*/img/*`) to remote file host (e.g. 34file.com) via rsync |
 
 ## Export extras
 

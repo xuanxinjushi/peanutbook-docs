@@ -47,8 +47,24 @@ Top-level `chapter_style` in `peanut.config` overrides `theme.chapter_opener`. I
 | `primary` | `chapterblue` (headings, links) | `"#0066CC"` |
 | `accent` | `chapterbluelight` (rules, highlights) | `"#99CCFF"` |
 | `muted` or `gray` | `chaptergray` (secondary text) | `"#808080"` |
+| `square` | `square_color` (square badge background) | `"#059669"` |
+| `square_number` | `square_number_color` (numeral inside square badge) | `"#FFFFFF"` |
 
 Hex `#RGB` or `#RRGGBB`.
+
+### `square_color` and `square_number_color`
+
+When using `"chapter_style": "square"`, you can customize the square badge background color and chapter numeral color independently of headings and links:
+
+```json
+{
+  "chapter_style": "square",
+  "square_color": "#059669",
+  "square_number_color": "#FFFFFF"
+}
+```
+
+Supports hex (`"#059669"`) or LaTeX color names (`"teal"`, `"darkgray"`, `"red"`). Default: `square_color` uses `chapterblue` (theme primary), and `square_number_color` defaults to `"white"`.
 
 ### `chapter_opener`
 

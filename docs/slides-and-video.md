@@ -17,6 +17,9 @@ Peanutbook compiles slide decks into four distinct formats:
 | **📊 PPTX** | `out/slides.pptx` | Editable Microsoft PowerPoint slides |
 | **🎬 MP4** | `out/slides.mp4` | Broadcast-quality 1080p/4K video with voiceover narration, chapters, and subtitles |
 
+> [!TIP]
+> For a complete, step-by-step pedagogical guide on how to design, layout, and write the complementary dual-tier slide decks for book chapters—including the public overview deck (`slides.md`) and the member-exclusive masterclass deck (`premium.md`)—see the [Authoring Chapter Slides & Premium Masterclasses Guide](authoring-chapter-slides-and-premium.md).
+
 ---
 
 ## Slide Deck Structure (`slides.md`)
@@ -345,6 +348,14 @@ Add a `video` block to the deck's `peanut.config` to open the video with an anim
 - The chapter label comes from `book_title` ("Math4AI.ORG - Chapter 1: Vector Space and Inner Product" gives "Chapter 1" and the title).
 - `music` (optional) plays under the cards only, faded in and out.
 - The intro is 4.5 s and the outro 7 s (`INTRO_SEC`, `OUTRO_SEC` in `slides_cards.py`). Subtitles and chapter marks shift by the intro length; the first chapter stays at 00:00.
+- `intro_style` picks the intro: `"classic"` (default, as above) or `"calligraphy"`. The calligraphy style first writes an image, e.g. a calligraphy title, into the left half column by column while the cover slides in, then fades it out completely and plays the classic title animation; that intro is 7.5 s. It needs `intro_background`:
+  ```json
+  "intro_style": "calligraphy",
+  "intro_background": {"image": "../../chapterx/img/shuxue.png", "columns": [0, 0.30, 0.42, 0.77, 1.0], "opacity": 1.0}
+  ```
+  `columns` are the edges of the vertical bands revealed one after another, as fractions of the image width; `opacity` is the ink strength. A scanned image's paper is made transparent automatically (a cached copy in `.build/cards/`), so the ink sits on the card's background. Without an image the classic intro is used.
+- `opening_image` (optional, off by default) adds a separate card before the intro, with either `intro_style`: the image alone on white, fading in with a slow zoom and back out, for `opening_sec` seconds (default 3). Subtitles and chapter marks shift by its length too.
+- `part_transition` (optional) sets the transition into slides titled "Part ...", cycled through a list such as `"smoothleft, smoothup, smoothright, smoothdown"`; other slides keep `--transition`.
 - Override per run with `--intro/--no-intro` and `--outro/--no-outro`.
 - Cards are HTML pages animated with CSS (`slides_cards.py`), rendered frame by frame in headless Chrome with the puppeteer-core bundled in marp-cli, so `node` and Chrome must be available. They add about a minute to a build. If they cannot be rendered, the video is built without them and a warning is logged.
 
@@ -368,6 +379,30 @@ bubble-slides slides.md --format html
 # PowerPoint PPTX
 bubble-slides slides.md --format pptx
 ```
+
+#### D. Batch Shelf Mounting: `bubble-mount-all-ppt`
+
+Mount all chapter presentation slide decks from a multi-chapter book repository directly onto the Peanutbook Bookshelf (`http://localhost:1979/`):
+
+```bash
+# 1. Mount all chapter slide decks (auto-discovers chapter*/ppt)
+bubble-mount-all-ppt
+
+# 2. Preview discovery and generated URLs without modifying registry
+bubble-mount-all-ppt --dry-run
+
+# 3. Mount with custom slug prefix (e.g. dai-1, dai-2...)
+bubble-mount-all-ppt --prefix dai
+
+# 4. List all currently mounted decks on the shelf
+bubble-mount-all-ppt --list
+
+# 5. Unmount all chapter decks for this book
+bubble-mount-all-ppt --unmount
+```
+
+- **Zero Configuration**: Automatically scans `chapter*` subfolders, creates minimal `peanut.config` (`doc_type: "slides"`) for any unconfigured decks, registers them in `shelf_mounts.json`, and triggers `restore_shelf_mounts` in the running `pb-writer` Docker container.
+- **Presenter Direct URLs**: Outputs clickable links directly to the dual-window presenter view (`/books/<slug>/present/?file=slides.md&mode=presenter`) for each mounted chapter.
 
 ---
 

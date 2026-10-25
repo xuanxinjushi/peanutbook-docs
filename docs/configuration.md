@@ -10,7 +10,7 @@ Project values override defaults; unset keys keep default behavior.
 {
   "lang": "en",
   "chapter_style": "circle",
-  "chapter_opener_size_cm": 4,
+  "chapter_opener_size_cm": 1,
   "template": "amazon_7x10.tpl",
   "book_title": "Your Book Title",
   "conda_env": "your_env_name",
@@ -26,7 +26,9 @@ Project values override defaults; unset keys keep default behavior.
 |-----|--------|------|
 | `lang` | `en`, `cn`, `tc`, `jp`, `sp` | Default locale when CLI omits `--lang` |
 | `chapter_style` / `style` | `circle`, `square`, `none` | Chapter decoration; CLI `--style` overrides |
-| `chapter_opener_size_cm` | number (cm) | Opener badge size: square side or circle radius; chapter numeral font scales with it (default `4`). CLI `--chapter-opener-size` overrides. Legacy key: `square_size_cm` |
+| `chapter_opener_size_cm` | number (cm) | Opener badge size: square side or circle radius; chapter numeral font scales with it (default `1`). CLI `--chapter-opener-size` overrides. Legacy key: `square_size_cm` |
+| `square_color` | string | Background color of square chapter opener badge (hex `#RRGGBB` or LaTeX color name). Default: `null` (uses theme primary `chapterblue`). Alias: `chapter_opener_color` |
+| `square_number_color` | string | Numeral text color inside square chapter opener badge (hex `#RRGGBB` or LaTeX color name). Default: `"white"`. Alias: `chapter_opener_number_color` |
 | `template` | e.g. `amazon_7x10.tpl` | Pandoc/LaTeX page template |
 | `book_title` | string | Title in headers, TOC, covers, and PDF **Title** metadata (`pdftitle`); locale key `book_title_<lang>` |
 | `author` | string | Global book author name; CLI `--author` overrides. Also sets the PDF **Author** metadata (`pdfauthor`) |
@@ -162,6 +164,12 @@ When `"enable_peanut_font_settings": true` is configured, you can fine-tune indi
 - `spot_heading_min_lines` (default `4`): The minimum number of lines of text (baselineskip) that must fit at the bottom of the page before printing a section heading. Under the hood, this uses the LaTeX `needspace` package and is automatically enforced in all `.tpl` templates for both standard `titlesec` formats and custom `\spotheading` / `\spotheadingunnumbered` macros (which are active when `enable_styled_subsection_lua` is `true`). If less space is available, it automatically moves the heading to the next page, preventing orphaned headings at the bottom of pages.
 - `spot_heading_vspace` (default `"0.25em"` for `a4_8.5x11.tpl`, `"1.85em"` for others): The vertical space inserted before each `##` heading.
 - `spot_first_section_extra_above` (default `"-0.5em"` for `a4_8.5x11.tpl`, `"-2.85em"` for others): The extra vertical space inserted before the first `##` heading of each chapter. Typically configured as a negative value to pull the heading up and cancel out the `spot_heading_vspace` at the top of a page.
+
+#### Equation Numbers
+- `equation_tag_style` (default `null`): `"pill"` draws the number of every labeled equation (`\\WFHLABEL:eq:...`) as a small rounded box with a sans-serif bold label, e.g. a blue box with a white `11.3`. In-text references (`@eq:...`, `\eqref`) stay plain `(11.3)`. `null` keeps the standard `(11.3)`.
+- `equation_tag_color` (default `null`): Background of the pill as a hex color, e.g. `"#162D50"`. `null` uses the theme's chapter color (`chapterblue`).
+- `equation_tag_text_color` (default `null`): Label color as a hex color. `null` is white; set a dark color when `equation_tag_color` is light.
+- `equation_ref_color` (default `false`): Color the number of in-text equation references (`@eq:...`, `\eqref`) with `equation_tag_color`, so they match the pills. Text only, no box, so line spacing is unaffected. Works with or without `equation_tag_style`.
 
 #### Code Block and Table Settings
 - `code_font` (default `null`): Optional font family for code blocks (e.g. `"JetBrains Mono"`, `"Fira Code"`). `null` uses LaTeX `\ttfamily` (standard monospace). The font must be installed for the PDF engine (LuaLaTeX/XeLaTeX).

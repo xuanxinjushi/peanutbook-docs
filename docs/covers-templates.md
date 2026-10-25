@@ -119,7 +119,7 @@ bubble-build --style circle --chapter-opener-size 5
 bubble-build --no-cover --style none    # interior-only PDF
 ```
 
-`chapter_opener_size_cm` in `peanut.config` (default `4`) sets the badge size when CLI omits `--chapter-opener-size`. The numeral font scales with badge size.
+`chapter_opener_size_cm` in `peanut.config` (default `1`) sets the badge size when CLI omits `--chapter-opener-size`. The numeral font scales with badge size.
 
 ## PDF size optimization
 

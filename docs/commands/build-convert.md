@@ -31,7 +31,7 @@ bubble-convert margins/poem.md --format docx
 
 ### Chapter opener size
 
-`--chapter-opener-size CM` sets the opener badge size (square side or circle radius) and scales the chapter numeral font. Default: `chapter_opener_size_cm` in `peanut.config` (4 cm).
+`--chapter-opener-size CM` sets the opener badge size (square side or circle radius) and scales the chapter numeral font. Default: `chapter_opener_size_cm` in `peanut.config` (1 cm).
 
 ```bash
 bubble-build --style square --chapter-opener-size 5

@@ -158,6 +158,9 @@ On a 3-slide Chapter 1 build with the real audio:
    - hide the title slide when the intro is on. Its narration (the greeting) would then play over
      the intro instead, or the title slide's image would be swapped for the intro's last frame.
    - turn the intro off and rely on the title slide
+
+Use https://raw.githubusercontent.com/xuanxinjushi/mathematics-for-ai-machine-learning/refs/heads/main/chapterx/img/shuxue.jpg in title slide instead
+
 2. **Music.** The cards are silent unless `video.music` points to an audio file. Choose a
    royalty-free sting (about 5–8 s) that fits both cards, or separate files per card (would need
    a small change: `music_intro` / `music_outro`).
