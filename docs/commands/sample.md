@@ -42,17 +42,27 @@ Chapters are bookmarks titled `Chapter N…` or `第N章…`; parts are `Part…
 
 | Option | Effect |
 |--------|--------|
-| (default) | AES-256 encryption. A random open password is printed; the owner password that lifts the restrictions is random and only printed. |
-| `--password TEXT` | Choose the open password. |
-| `--print none\|low\|full` | Printing the reader may do (default `low`). Copying, text extraction, editing and page assembly are always disallowed. |
+| (default) | AES-256 encrypted with no open password: the PDF opens freely, but copying, text extraction, editing and page assembly are disallowed. The owner password that lifts them is random and only printed. |
+| `--password TEXT` | Also require a password to open. `--password` alone generates a random one and prints it. |
+| `--print none\|low\|full` | Printing the reader may do (default `low`). |
 | `--for NAME` | Watermark `Review copy for NAME only - not for distribution` on every page; also names the output file. |
 | `--watermark TEXT` | Any other watermark text (Helvetica: ASCII only). `--no-watermark` for none. |
-| `--rasterize [DPI]` | Turn pages into images first (via `bubble-protect-pdf`, default 300 dpi): no text layer to copy. The file grows 2–5×. |
-| `--no-encrypt` | Plain PDF (still watermarked if asked). |
+| `--flat [DPI]` | Flatten every page into one image (default 200 dpi), the watermark baked in: no text layer is left to copy, search or strip. Pages keep their size and the bookmarks still work. |
+| `--flat-colors N` | Palette of the flattened pages (default 32 colours, about 130 KB per page; a 150-page sample is about 22 MB). `0` = full-colour JPEG (`--flat-quality`, default 80), about twice the size. |
+| `--no-encrypt` | Plain PDF: no password and no restrictions (still watermarked if asked). |
 
 Copy and print restrictions are honoured by PDF readers, not enforced by the cipher; a determined
-reader with the open password can strip them. `--rasterize` plus the watermark is the stronger
-combination. Send the password in a different message from the PDF.
+reader can strip them. `--flat` plus the watermark is what actually keeps the text from being
+reused. Send a password in a different message from the PDF.
+
+To mail a flattened sample:
+
+```bash
+bubble-sample 3,9 --for "Acme Press" --flat
+```
+
+`--flat` renders with `pdftoppm` (poppler-utils), in parallel; 150 pages take about a minute.
+`--rasterize` is an alias of `--flat`.
 
 ## Other options
 
