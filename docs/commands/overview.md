@@ -32,6 +32,7 @@ After `pip install -e .` (or `pip install peanutbook`), every tool is available 
 | `bubble-reorder-cover-preface` | Reorder cover/preface pages in PDF |
 | `bubble-convert-parts` | `convert_parts_to_pdf.py` | Part opener PDFs from `partN.md` |
 | `bubble-split-pdf` | Split large PDF for upload (needs qpdf) |
+| `bubble-sample` | Review sample: chosen chapters + front/back matter, watermarked and encrypted — see [Review samples](sample.md) |
 | `bubble-protect-pdf` | Copy/print protection (rasterizes pages) |
 | `bubble-add-watermark` | Text or image watermark |
 

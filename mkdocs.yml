@@ -69,6 +69,7 @@ nav:
       - Build & convert: commands/build-convert.md
       - Batch release: commands/batch-release.md
       - Editorial tools: commands/editorial-tools.md
+      - Review samples: commands/sample.md
   - Python API: python-api.md
   - System requirements: system-requirements.md
   - Authoring:
