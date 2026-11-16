@@ -66,6 +66,7 @@ bubble-sample 3,9 --for "Acme Press" --flat
 
 ## Other options
 
+- `-s/--style circle|square|none`: cut from `books/book_<style>.pdf` (the `bubble-build --style` output).
 - `-i/--input PDF`: book PDF (default `books/book_<chapter_style>.pdf`, then `book_square.pdf`,
   `book_none.pdf`, `book.pdf`, in `books/` and the project root).
 - `-o/--output PDF`: default `<input stem>_sample[_<for>].pdf` next to the input.
