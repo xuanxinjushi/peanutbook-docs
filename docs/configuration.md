@@ -202,6 +202,19 @@ Per-locale appendix divider strings (optional):
 - `appendix_divider_title_jp`
 - `appendix_divider_title_sp`
 
+### Appendix table spacing
+
+- `appendix_arraystretch` (number, default `null`): row height of tables inside the appendix in
+  full-book PDF builds (`bubble-build`), e.g. `1.18`. The templates use `1.2` for the whole book;
+  a reference-table appendix gets noticeably shorter with a little less. The book's value comes
+  back after the appendix. `null` keeps the book's value. Single-chapter builds (`bubble-convert`)
+  are not affected.
+
+  Different TeX Live versions can break the same appendix onto a different number of pages
+  (TeX Live 2023 keeps a section heading with the long table that follows it, TeX Live 2019 may
+  leave the heading alone at the foot of a page). A slightly smaller value leaves enough room for
+  both to come out the same.
+
 ## Code blocks
 
 These keys apply to PDF builds without requiring `enable_peanut_font_settings`.
