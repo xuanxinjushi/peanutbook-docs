@@ -17,9 +17,10 @@ Sample from books/book_square.pdf (412 pages):
   pp. 201-202  PART II - Learning (opener)
   pp. 239-266  Chapter 9: Optimization
   pp. 406-406  About the author
+  pp. 407-411  Index
   pp. 412-412  Back Cover
 
-✓ books/book_square_sample_Acme_Press.pdf  (78 pages)
+✓ books/book_square_sample_Acme_Press.pdf  (83 pages)
   Open password (send separately): 7xKpQ2mWfTc9
   Owner password (keep):           04d1...
 ```
@@ -32,7 +33,7 @@ Pages come from the PDF's bookmarks, so build the book first (`bubble-build`).
   foreword, contents). `--no-front` leaves it out.
 - **Each chosen chapter**, from its bookmark to the next part, chapter or appendix bookmark.
 - **The part opener** of each chosen chapter, once per part. `--no-parts` leaves them out.
-- **Back matter**: top-level bookmarks matching `--back` (default: about the author, back cover,
+- **Back matter**: top-level bookmarks matching `--back` (default: about the author, the index, back cover,
   and their Chinese titles). `--back ''` leaves it out.
 
 Chapters are bookmarks titled `Chapter N…` or `第N章…`; parts are `Part…`/`PART…` or `第…部分`.

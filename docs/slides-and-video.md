@@ -414,8 +414,11 @@ Peanutbook provides a synchronized dual-window presentation system built on brow
   - Clean, full-bleed 16:9 slide projection.
   - Floating HUD (`#audience-hud`) appears only upon intentional mouse movement and fades out automatically during playback.
   - Silent auto-advance when narration finishes without distracting UI overlays.
+  - `Enter` / `→` bring in a slide's `[show: ...]` parts one at a time before turning the slide, `←` takes them away again, with or without the presenter window open. This needs no switch on; **Whole slide** (presenter window, or the audience window's ⋯ menu) shows each slide all at once instead.
 - **Presenter View** (`mode=presenter`):
   - Current slide view + upcoming next slide preview.
+  - Draggable dividers between the panels: drag to resize, double-click to reset.
+  - **Layout** button with six arrangements of the current slide, next slide and notes (`L`: next layout, `N`: hide or show the next slide). Landscape and portrait windows each remember their own layout, and each layout its own divider positions, in the browser.
   - Rich speaker notes with adjustable font size.
   - Audio playback controls with speech rate adjustment (0.75× to 2.0×).
   - Auto-advance toggle (`Auto-next`) to automatically switch slides upon narration completion.
