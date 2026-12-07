@@ -53,6 +53,8 @@ Project values override defaults; unset keys keep default behavior.
 | `main_font` | font name | Body font (Latin locales); CLI `--main-font` overrides |
 | `chapter_title_font` | font name | Chapter opener title only; body stays on `main_font` |
 | `body_font_pt` | number | Body size in pt; CLI `--body-font-pt` overrides |
+| `footnote_placement` | `page` \| `chapter_end` | PDF footnotes at the foot of the page (default), or collected under a **Notes** heading at the end of each chapter (and after the preface and appendix), numbered from 1 in every chapter. The HTML book already puts notes at the end of each chapter page |
+| `footnote_notes_title` | string | Heading for `chapter_end` notes; default `Notes` / `注释` / `註釋` / `注` / `Notas` by language |
 
 ### English body font comparison
 
