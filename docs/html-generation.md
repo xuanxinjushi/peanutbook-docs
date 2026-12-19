@@ -88,6 +88,7 @@ Add optional keys to `peanut.config`:
 | `html_site_logo` | Logo URL or path for the site header |
 | `html_purchase_url` | External purchase link (shown as a highlighted button in the header) |
 | `html_purchase_label` | Button text (default: `Buy on Amazon`) |
+| `html_purchase_label_<lang>`, `html_purchase_url_<lang>` | Per-edition text and link, e.g. `html_purchase_label_tc` for Traditional Chinese; fall back to the shared keys |
 | `html_cover_image` | Override cover image for the home page |
 | `cover` | Cover folder under `cover/` (e.g. `7x10`); used when resolving the home-page cover |
 

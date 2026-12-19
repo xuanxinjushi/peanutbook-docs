@@ -276,6 +276,7 @@ Place **`reference.docx`** in the project root (or `margins/reference_submission
 | `html_site_logo` | Logo URL or path for site header |
 | `html_purchase_url` | Purchase link (e.g. Amazon product page) |
 | `html_purchase_label` | Header button text (default `Buy on Amazon`) |
+| `html_purchase_label_<lang>`, `html_purchase_url_<lang>` | Per-edition button text and link (e.g. `html_purchase_label_tc`); fall back to the shared keys |
 | `html_cover_image` | Override home-page cover image |
 | `html_password` | Book-wide password; every chapter is gated until this is entered |
 | `html_chapter_passwords` | Object mapping a chapter to its own password, overriding `html_password` for just that chapter |
