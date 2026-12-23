@@ -47,6 +47,7 @@ After `pip install -e .` (or `pip install peanutbook`), every tool is available 
 | `bubble-bold-headings` | Check headings for spurious bold |
 | `bubble-check` | Colon-list consistency check |
 | `bubble-pdfcheck` | PDF text scan for `labeleq` / `WFHLABEL` / `??` |
+| `bubble-gapcheck` | PDF pages ending in a large empty band, and what the next page starts with |
 | `bubble-count-chars` | Character counts per chapter |
 | `bubble-index` | Add index terms |
 | `bubble-extract-chapter-title` | Extract chapter title quote |

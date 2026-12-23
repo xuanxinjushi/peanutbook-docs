@@ -32,6 +32,11 @@ bubble-check
 bubble-pdfcheck
 bubble-pdfcheck book_square.pdf
 bubble-pdfcheck --labels-only
+
+# Built PDF: pages that end with a large empty band (a figure, table or box that
+# did not fit moved to the next page). Reports only; needs PyMuPDF.
+bubble-gapcheck books/book_square_interior.pdf
+bubble-gapcheck books/book_square_interior.pdf --min-gap 0.15 --pages 100-200 --csv gaps.csv
 ```
 
 ## Index and structure
