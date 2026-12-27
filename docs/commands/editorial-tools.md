@@ -111,6 +111,18 @@ bubble-p2p img/mindmap.png cover.jpg \
 | `--border-width` / `--border-color` | `4` / `#c9d7ea` | Badge border — keep it light, not black, so it doesn't look heavy |
 | `--thumb` / `--no-thumb` | auto-detect `<base-stem>_thumb.jpg` | Companion thumbnail to keep in sync |
 
+## Songs to MusicXML
+
+Export the [`jianpu` songs](../markdown-syntax-extensions.md#songs-in-numbered-notation-jianpu) of a book for MuseScore and other notation programs:
+
+```bash
+bubble-export-songs                       # all chapters of this book -> musicxml/
+bubble-export-songs chapter3/chapter3.md -o out
+bubble-export-songs --song "Jasmine"      # only titles containing this text
+```
+
+Each song becomes one `.musicxml` file with the melody, chord names, and lyrics. An introduction in tablature becomes a second file, `<title>-tab.musicxml`. Notes are written as fingered, and the capo is stored as a transposition, so playback sounds at the real pitch. The Markdown stays the source: export again after a change.
+
 ## PDF post-processing
 
 ```bash

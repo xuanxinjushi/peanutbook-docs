@@ -1782,6 +1782,88 @@ As shown in @alg:gram-schmidt, the process...
 
 For more detailed information, see `docs/algorithm_usage.md`.
 
+## Songs: Lyrics with Chords and Scores
+
+### Lyrics with chords (`chordpro`)
+
+Put each chord in brackets before the syllable it falls on. The chord is printed above the text.
+
+````markdown
+```{.chordpro columns=2}
+# Verse 1
+[D]Row, row, [G]row your [D]boat,
+Gently down the [A]stream.
+
+# Verse 2
+[D]Merrily, merrily, [G]merrily, [D]merrily,
+Life is [A]but a [D]dream.
+```
+````
+
+- `# text` is a stanza title, and a blank line ends a stanza.
+- `columns=2` places the stanzas side by side, row by row. Without it, use plain ```` ```chordpro ````.
+- `diagrams=yes` prints the diagrams of the chords used; add `picking="T 3 2 3"` for the picking pattern.
+- Works in PDF, EPUB, and HTML.
+
+### Songs in numbered notation (`jianpu`)
+
+Write a whole song in the chapter: chords, numbered notation, and lyrics, bar by bar. Peanutbook draws the chord diagrams and the score. The Markdown is the only source.
+
+````markdown
+```jianpu
+singer: Traditional
+key: C
+time: 4/4
+tempo: 84
+
+C Am                    | C
+3 3_ 5_ (6_ 1'_) 1'_ 6_ | 5 (5_ 6_) 5 -
+好一朵美丽的            | 茉莉花，
+```
+````
+
+Each group of lines is chords, notes, then one lyric line per verse. `|` separates bars. Spaces are free, so you can align the lines. Bars are arranged into printed rows automatically.
+
+| Notation | Meaning |
+|----------|---------|
+| `1`…`7`, `0` | Scale degree, rest; one beat each |
+| `1'` `1,` | An octave higher, lower |
+| `#4` `b7` | Sharp, flat |
+| `1_` `1=` `1=_` | 1/2, 1/4, 1/8 beat |
+| `1.` `1_.` | Dotted |
+| `1 - -` | Held for three beats |
+| `1t` | One note of a triplet |
+| `(3 2)` | Slur: only the first note takes a syllable; it may cross a bar line |
+| `[5 6]` | Played, not sung |
+| `2/4 1 2` | This bar alone has two beats |
+| `G D7` / `G D7@3` | Two chords share the bar / the second enters after beat 3 |
+
+- Chinese lyrics take one character per note. Split English words with hyphens: `a-live`.
+- Header lines, all optional: `singer`, `key`, `capo`, `time`, `tempo`, `note`, `picking` (`no` hides it), `octave` (for playback in other programs). `6/8` counts as three beats of two eighth notes.
+- An introduction in tablature (`e|--0--|` … `E|-----|`) can stand between the header and the first bars.
+- The build stops with the song and bar number if a bar has the wrong number of beats, or if notes and syllables do not match.
+- Drawing needs Playwright with Chrome or Chromium. Finished songs are cached in `img/.songs/`, so only changed songs are redrawn.
+
+### Scores drawn by another program (`.score`)
+
+A score saved as a PDF takes one line of Markdown:
+
+```markdown
+![](img/score/1.1.pdf){.score picking="T 3 2 3 1 3 2 3"}
+```
+
+Page 1 of the PDF holds the chord diagrams. Every further page is one row of the score, so a long song can break across book pages between rows.
+
+| Attribute | Meaning |
+|-----------|---------|
+| `picking="…"` | Prints the picking pattern above the diagrams |
+| `chords=no` | The PDF has no page of chord diagrams |
+| `rows=no` | Print the chord diagrams only |
+| `tight=2` | Remove 2 pt of space under each row |
+| `bleed=24/560` | Side margin inside the PDF, as a share of the text width (this value is the default); it hangs into the page margin |
+
+Scores are printed in the PDF book only; HTML and EPUB leave them out. The page count is read with `pdfinfo` (poppler-utils).
+
 ## Definition, Theorem, Example, and Property References
 
 Add cross-references to definitions, theorems, examples, and properties using LaTeX labels and references.

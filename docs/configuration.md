@@ -181,6 +181,7 @@ When `"enable_peanut_font_settings": true` is configured, you can fine-tune indi
 - `caption_font_baselineskip_pt` (default `null`): Line leading when `caption_font_size` is absolute; default is `1.2 ×` the size.
 - `wrap_figure_float` (default `true`): Prefer floating wrapfig placement (`R`/`L` instead of exact `r`/`l`) so wrap figures can move rather than hang into the bottom margin. Override per image with `{float=false}` or `{.nofloat}`.
 - `wrap_needspace_lines` (default `12`): Before each wrapfigure, emit `\Needspace*{N\baselineskip}` so LaTeX starts a new page when too little room remains. Set `0` or `null` to disable.
+- `latin_apostrophe` (default `false`): In Chinese and Japanese books, set the apostrophe of an English word (`Let's`) from a Latin font instead of the full-width one.
 - Wrap + display math: Wrap + display math (`wrap_preflight.lua`): if `lines` is unset, estimate it from following prose; insert `\WFclear` before a nearby display equation so it does not overlap the figure. Opt out of clear with `{.no-wfclear}`. Does **not** auto-change `{.wrap}` to `{.block}`.
 - `bash_wrap_columns` (default `76`): For default terminal `bash` / `sh` / `shell` blocks, wrap long lines at spaces with a trailing `\`; continuation lines are indented two spaces. Applies to single-line commands and to individual long lines inside multi-line scripts (`#` comment lines are not wrapped). Set `null` or `0` to disable. See [Terminal style](markdown-syntax-extensions.md#terminal-style-default-for-bash-sh-shell).
 - `table_font_size` (default `"normalsize"`): Sets the font size of tables globally. Supported values are standard LaTeX font sizing commands (without backslash), e.g. `"normalsize"`, `"small"`, `"footnotesize"`, `"scriptsize"`.
@@ -231,6 +232,8 @@ These keys apply to PDF builds without requiring `enable_peanut_font_settings`.
 | `caption_font_baselineskip_pt` | `null` | Leading for absolute caption size (default `1.2 ×` size) |
 | `wrap_figure_float` | `true` | Floating wrapfig (`R`/`L`); per-image `{float=false}` / `{.nofloat}` |
 | `wrap_needspace_lines` | `12` | `\Needspace*` lines before wrapfigure; `0` disables |
+| `song_text_size_pt` | `417.6x618` | Width and height of the text area, used to fit `jianpu` songs onto pages |
+| `latin_apostrophe` | `false` | CJK books: normal-width apostrophe in English words |
 | `code_line_numbers` | `null` | When `true`, enable code line numbers (see `peanut.config.default`) |
 
 `bubble-convert` / `bubble-build` pass merged values to Lua filters via `BUBBLE_BASH_WRAP_COLUMNS`, `BUBBLE_CODE_FONT_USE`, and `BUBBLE_CODE_FONT_SIZE`.
