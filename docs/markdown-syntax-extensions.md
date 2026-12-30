@@ -372,6 +372,18 @@ HBAR_BOT
 
 Place it near the start of the page (typically right after `\newpage`). It does **not** start a new page by itself.
 
+## Plain horizontal rule: `---`
+
+A line with only `---` draws a thin light gray rule across the full text width, in the PDF, on the web and in the EPUB. Leave a blank line above and below it: directly under a line of text, `---` turns that text into a heading.
+
+```markdown
+End of one part.
+
+---
+
+Start of the next.
+```
+
 ## Decorative horizontal bar: `HBAR1_CLOUD`
 
 A standalone marker that inserts a full-width cloud ornament divider. Peanutbook ships a default image (`div_cloud.png`); you can override it by placing your own file at `img/div_cloud.png` in the project.
@@ -968,6 +980,16 @@ CODE_EXPLAIN_END
 #LINENUM
 print("Hello")
 print("World")
+```
+````
+
+   To show part of a longer file with its real line numbers, give the number of the first line. Line numbers in `CODE_EXPLAIN_START` then refer to the numbers shown:
+
+````markdown
+```python
+#LINENUM 17
+    def __add__(self, other):
+        return Value(self.data + other.data)
 ```
 ````
 
