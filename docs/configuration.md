@@ -276,6 +276,7 @@ Place **`reference.docx`** in the project root (or `margins/reference_submission
 | `html_theme` | `default`, `dark`, or `minimal` |
 | `html_custom_css` | Path to extra CSS copied to `assets/custom.css` |
 | `html_mathjax` | Set `false` to disable MathJax (default `true`) |
+| `html_highlight_index_terms` | Set `true` to show index terms (`[term]{.idx}`) in bold red on the site (default `false`: plain text) |
 | `html_site_logo` | Logo URL or path for site header |
 | `html_purchase_url` | Purchase link (e.g. Amazon product page) |
 | `html_purchase_label` | Header button text (default `Buy on Amazon`) |
